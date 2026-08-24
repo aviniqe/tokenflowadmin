@@ -35,6 +35,7 @@ export default function UsersPage() {
     refresh(1)
       .catch((e) => toast.error(e.message))
       .finally(() => setLoading(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- load once on mount
   }, []);
 
   async function createUser(e) {

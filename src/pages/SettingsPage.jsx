@@ -43,6 +43,7 @@ export default function SettingsPage() {
 
   useEffect(() => {
     refresh().catch((e) => toast.error(e.message)).finally(() => setLoading(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- load once on mount
   }, []);
 
   function setField(key, value) {

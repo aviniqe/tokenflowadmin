@@ -22,6 +22,7 @@ export default function TreasuryPage() {
 
   useEffect(() => {
     refresh().catch((e) => toast.error(e.message)).finally(() => setLoading(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- load once on mount
   }, []);
 
   async function setDeposit(id) {
