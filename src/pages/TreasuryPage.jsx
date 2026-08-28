@@ -76,8 +76,12 @@ export default function TreasuryPage() {
               <div className="stat-value" style={{ fontSize: 22 }}>{data.network} / {data.chain_id}</div>
             </motion.div>
             <motion.div className="stat" whileHover={{ y: -4 }}>
-              <div className="stat-label"><span className="stat-icon"><HiOutlineBolt /></span> Mode</div>
+              <div className="stat-label"><span className="stat-icon"><HiOutlineBolt /></span> Withdrawals</div>
               <div className="stat-value" style={{ fontSize: 22 }}>{data.withdrawal_mode}</div>
+            </motion.div>
+            <motion.div className="stat" whileHover={{ y: -4 }}>
+              <div className="stat-label"><span className="stat-icon"><HiOutlineBolt /></span> Deposits</div>
+              <div className="stat-value" style={{ fontSize: 22 }}>{data.deposit_mode || data.settings?.deposit_mode || 'manual'}</div>
             </motion.div>
             <motion.div className="stat" whileHover={{ y: -4 }}>
               <div className="stat-label"><span className="stat-icon"><HiOutlineMapPin /></span> Client deposit</div>

@@ -46,14 +46,14 @@ export default function LoadsPage() {
     }
   }
 
-  if (loading) return <PageSkeleton cols={8} />;
+  if (loading) return <PageSkeleton cols={9} />;
 
   return (
     <div className="stack">
       <div className="page-head">
         <div>
           <h1>Wallet loads</h1>
-          <p>Users send USDT to the deposit address, then submit the transaction hash. Review it on BscScan and approve to credit their fund wallet.</p>
+          <p>Users send USDT to the deposit address, then submit the transaction hash. In automatic mode the server verifies on-chain and credits the wallet; otherwise review on BscScan and approve manually.</p>
         </div>
       </div>
       <div className="panel table-wrap">
@@ -66,6 +66,7 @@ export default function LoadsPage() {
               <th>Fee</th>
               <th>Credited</th>
               <th>Status</th>
+              <th>Verification</th>
               <th>Submitted</th>
               <th>Actions</th>
             </tr>
@@ -79,6 +80,14 @@ export default function LoadsPage() {
                 <td>{row.fee_amount != null ? `${formatAmount(row.fee_amount)} (${formatAmount(row.fee_percent)}%)` : '—'}</td>
                 <td>{formatAmount(row.credited_amount)}</td>
                 <td><span className={`badge ${row.status}`}>{row.status}</span></td>
+                <td className="muted">
+                  {row.status === 'pending' && row.verification_attempts > 0 ? (
+                    <>
+                      {row.verification_attempts}/4
+                      {row.verification_note ? ` · ${row.verification_note}` : ''}
+                    </>
+                  ) : '—'}
+                </td>
                 <td className="muted">{formatWhen(row.created_at)}</td>
                 <td>
                   <ActionMenu
@@ -138,6 +147,14 @@ export default function LoadsPage() {
               <div className="kv">
                 <span>Submitted</span>
                 <strong>{formatWhen(selected.created_at)}</strong>
+              </div>
+              <div className="kv">
+                <span>Verification</span>
+                <strong>
+                  {selected.status === 'pending' && selected.verification_attempts > 0
+                    ? `${selected.verification_attempts}/4${selected.verification_note ? ` · ${selected.verification_note}` : ''}`
+                    : '—'}
+                </strong>
               </div>
               <div className="kv span">
                 <span>Sent to</span>

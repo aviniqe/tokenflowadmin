@@ -5,6 +5,7 @@ import { FormSkeleton } from '../components/Skeleton.jsx';
 
 const empty = {
   withdrawal_mode: 'manual',
+  deposit_mode: 'manual',
   min_withdrawal_usdt: '',
   max_withdrawal_usdt: '',
   confirmation_blocks: '',
@@ -26,6 +27,7 @@ export default function SettingsPage() {
     setMeta(data);
     setForm({
       withdrawal_mode: data.withdrawal_mode || 'manual',
+      deposit_mode: data.deposit_mode || 'manual',
       min_withdrawal_usdt: data.min_withdrawal_usdt || '',
       max_withdrawal_usdt: data.max_withdrawal_usdt || '',
       confirmation_blocks: String(data.confirmation_blocks ?? ''),
@@ -92,7 +94,7 @@ export default function SettingsPage() {
         <div>
           <h1>Settings</h1>
           <p>
-            Payout min/max, deposit fee bands, confirmation depth, and withdrawal mode are stored in the database.
+            Payout min/max, deposit fee bands, confirmation depth, withdrawal mode, and deposit verification mode are stored in the database.
             Database, Redis, JWT, and RPC secrets stay in the server environment file.
           </p>
         </div>
@@ -112,8 +114,12 @@ export default function SettingsPage() {
               <div className="stat-value mono" style={{ fontSize: 14 }}>{meta?.usdt_contract}</div>
             </div>
             <div className="stat">
-              <div className="stat-label">Mode</div>
+              <div className="stat-label">Withdrawal mode</div>
               <div className="stat-value" style={{ fontSize: 22 }}>{form.withdrawal_mode}</div>
+            </div>
+            <div className="stat">
+              <div className="stat-label">Deposit mode</div>
+              <div className="stat-value" style={{ fontSize: 22 }}>{form.deposit_mode}</div>
             </div>
             <div className="stat">
               <div className="stat-label">Client deposit address</div>
@@ -129,6 +135,13 @@ export default function SettingsPage() {
               <select value={form.withdrawal_mode} onChange={(e) => setField('withdrawal_mode', e.target.value)}>
                 <option value="manual">manual (admin must approve)</option>
                 <option value="automatic">automatic (worker pays after request)</option>
+              </select>
+            </div>
+            <div>
+              <label>Deposit mode</label>
+              <select value={form.deposit_mode} onChange={(e) => setField('deposit_mode', e.target.value)}>
+                <option value="manual">manual (admin approves after BscScan review)</option>
+                <option value="automatic">automatic (verify on-chain and auto-approve)</option>
               </select>
             </div>
             <div>
